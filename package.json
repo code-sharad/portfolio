@@ -30,7 +30,6 @@
     "react-hot-toast": "^2.4.1",
     "react-icons": "^4.11.0",
     "react-intersection-observer": "^10.0.2",
-    "react-vertical-timeline-component": "^3.6.0",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
@@ -38,7 +37,6 @@
     "@types/node": "^20",
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.3",
-    "@types/react-vertical-timeline-component": "^3.3.5",
     "autoprefixer": "^10.4.24",
     "eslint": "^9.39.2",
     "eslint-config-next": "16.1.6",
