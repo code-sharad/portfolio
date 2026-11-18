@@ -1,14 +1,22 @@
-AI-Powered Form Generator
+# AI Form Builder
 
-A full-stack application to generate, build, publish, and collect submissions for forms using AI assistance.
+An LLM-powered form builder that turns natural-language prompts into dynamic forms — generating the schema, validation logic, and UI. Built with Next.js, Qwen3.8-27B on Groq, and LangChain.
 
 ## Demo Video
 ![demo](https://github.com/user-attachments/assets/a2a804a1-ef37-4e73-bf58-8cf289511be3)
 
+## Highlights
+
+- **Prompt to Form** – Describe the form you need and the model generates fields, validation rules, and the rendered UI
+- **Drag-and-Drop Editor** – Fine-tune generated fields, reorder them, and adjust settings
+- **Live Preview** – See the form update as you edit it
+- **Submission Analytics** – Track responses and view submission data in a dashboard
+- **Cloudinary Uploads** – File and image fields backed by Cloudinary
 
 ### Tech Stack
 - Frontend: Next.js 15, TypeScript, Tailwind CSS, shadcn/ui, Recharts
 - Backend: Bun/Node, TypeScript, Express
+- AI: Qwen3.8-27B on Groq, LangChain
 - Auth: JWT auth flow (client store + API)
 - Storage/Uploads: Cloudinary (configurable)
 

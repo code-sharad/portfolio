@@ -1,6 +1,7 @@
 "use client";
-import React, { useEffect, useRef, useMemo } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { useTheme } from "@/context/theme-context";
 
 interface PixelBlock {
     id: number;
@@ -12,26 +13,27 @@ interface PixelBlock {
 
 export function PixelTransitionEffect() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const [pixels, setPixels] = React.useState<PixelBlock[]>([]);
     const [dimensions, setDimensions] = React.useState({ width: 0, height: 0 });
 
     useEffect(() => {
-        const updateDimensions = () => {
-            if (containerRef.current) {
-                setDimensions({
-                    width: containerRef.current.offsetWidth,
-                    height: containerRef.current.offsetHeight,
-                });
-            }
-        };
+        const container = containerRef.current;
+        if (!container) return;
 
-        updateDimensions();
-        window.addEventListener("resize", updateDimensions);
-        return () => window.removeEventListener("resize", updateDimensions);
+        const observer = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            setDimensions((current) =>
+                current.width === width && current.height === height
+                    ? current
+                    : { width, height }
+            );
+        });
+
+        observer.observe(container);
+        return () => observer.disconnect();
     }, []);
 
-    useEffect(() => {
-        if (dimensions.width === 0 || dimensions.height === 0) return;
+    const pixels = React.useMemo(() => {
+        if (dimensions.width === 0 || dimensions.height === 0) return [];
 
         const pixelSize = 20; // Size of each pixel block
         const cols = Math.ceil(dimensions.width / pixelSize);
@@ -69,7 +71,7 @@ export function PixelTransitionEffect() {
             }
         }
 
-        setPixels(newPixels);
+        return newPixels;
     }, [dimensions]);
 
     return (
@@ -261,23 +263,8 @@ export function PixelShimmerEffect() {
 export function PixelCanvasEffect() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const animationRef = useRef<number>(0);
-    const [isDark, setIsDark] = React.useState(false);
-
-    useEffect(() => {
-        // Check for dark mode
-        const checkDarkMode = () => {
-            setIsDark(document.documentElement.classList.contains("dark"));
-        };
-        checkDarkMode();
-
-        const observer = new MutationObserver(checkDarkMode);
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
+    const { theme } = useTheme();
+    const isDark = theme === "dark";
 
     useEffect(() => {
         const canvas = canvasRef.current;

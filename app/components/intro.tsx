@@ -49,17 +49,26 @@ function Intro() {
       >
         <h1 className="font-garamond italic font-normal text-4xl sm:text-5xl md:text-6xl tracking-tight text-stone-900 dark:text-stone-100 leading-[1.1]">
           Hi, I'm Sharad Bhadait{" "}
-          <img
+          <Image
             src="/emojis/waving-hand.webp"
             alt="Waving hand"
+            width={56}
+            height={56}
             className="inline-block w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14"
           />
         </h1>
         <p className="mt-4 text-lg sm:text-xl text-stone-500 dark:text-stone-400 leading-relaxed">
-          I design and build{" "}
+          I&apos;m a full-stack software engineer and 2026 B.Tech graduate. I build{" "}
           <span className="text-stone-900 dark:text-stone-100 font-medium">web applications</span> end-to-end —
           from <span className="text-stone-900 dark:text-stone-100 font-medium">database schema</span> to{" "}
           <span className="text-stone-900 dark:text-stone-100 font-medium">deployed product</span>.
+        </p>
+        <p className="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-900/50 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          Available immediately · Open to remote roles
         </p>
       </motion.div>
 
@@ -84,7 +93,7 @@ function Intro() {
         {/* Secondary CTA */}
         <a
           href="/Sharad_Bhadait_CV.pdf"
-          download="Sharad_Bhadait_CV"
+          download="Sharad_Bhadait_CV.pdf"
           className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 rounded-full hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors"
         >
           Download CV

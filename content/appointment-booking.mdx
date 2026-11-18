@@ -1,6 +1,6 @@
-# Appointment Booking System
+# Appointment Booking Platform
 
-A modern, full-stack appointment booking application built with Next.js, featuring Google Calendar integration, timezone support, and role-based user management.
+A two-sided appointment booking platform built with Next.js, where sellers define availability and buyers search, book, and manage appointments. Seller confirmation creates a Google Meet link and syncs the event to both users' Google Calendars.
 
 # Demo Video
 [Demo](https://youtu.be/cjrNAxYdAKU)
@@ -10,11 +10,11 @@ A modern, full-stack appointment booking application built with Next.js, featuri
 - **User Authentication** - Google OAuth integration with NextAuth.js
 - **Role Management** - Support for buyers, sellers, and dual roles
 - **Availability Management** - Set custom availability schedules with timezone support
-- **Real-time Booking** - Book appointments with instant calendar integration
-- **Google Calendar Sync** - Automatic event creation with Google Meet links
+- **Two-Sided Booking** - Buyers search sellers, book open slots, and manage their appointments
+- **Google Calendar Sync** - Seller confirmation creates a Google Meet link and syncs the event to both calendars
+- **Concurrency Safety** - PostgreSQL transactions and constraints prevent double-booking during concurrent slot requests
 - **Timezone Handling** - Proper timezone conversion for global users
 - **Responsive Design** - Mobile-friendly interface with dark/light theme support
-- **Database Integration** - PostgreSQL with Drizzle ORM
 
 ## Quick Start
 
@@ -85,7 +85,7 @@ A modern, full-stack appointment booking application built with Next.js, featuri
 1. **Sign in** with Google account
 2. **Set up profile** and select "Seller" role
 3. **Configure availability** - set weekly schedule and timezone
-4. **Manage appointments** - view bookings and calendar integration
+4. **Manage appointments** - confirm bookings, which creates a Google Meet link and syncs the event to both calendars
 
 ### For Buyers
 1. **Sign in** with Google account

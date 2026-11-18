@@ -130,8 +130,10 @@ function TimelineIndicator({
   children,
   ...props
 }: TimelineIndicatorProps) {
+  const Comp = asChild ? Slot : "div"
+
   return (
-    <div
+    <Comp
       data-slot="timeline-indicator"
       className={cn(
         "absolute size-4 rounded-full border-2 border-gray-300 group-data-completed/timeline-item:border-gray-700 dark:border-gray-600 dark:group-data-completed/timeline-item:border-gray-300 group-data-[orientation=horizontal]/timeline:-top-6 group-data-[orientation=horizontal]/timeline:left-0 group-data-[orientation=horizontal]/timeline:-translate-y-1/2 group-data-[orientation=vertical]/timeline:top-0 group-data-[orientation=vertical]/timeline:-left-6 group-data-[orientation=vertical]/timeline:-translate-x-1/2 z-10 bg-white",
@@ -141,7 +143,7 @@ function TimelineIndicator({
       {...props}
     >
       {children}
-    </div>
+    </Comp>
   )
 }
 

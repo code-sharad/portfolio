@@ -1,42 +1,45 @@
-# Coding Agent
+# AI Coding Agent
 
-An AI-powered coding assistant that reads your codebase, edits files intelligently, and opens pull requests automatically. Built with GPT-4.1 and runs in a secure Vercel sandbox environment.
+An AI coding agent that clones a GitHub repository into an isolated Vercel Sandbox, explores and edits the codebase with agentic tools, and opens a pull request — powered by DeepSeek V4.1 Flash via OpenRouter.
 
 ## Overview
 
-This project showcases the power of modern AI combined with software engineering best practices. The Coding Agent can understand complex codebases, suggest improvements, and even implement changes autonomously.
+Connect your GitHub account, pick a repository, and describe the change you want. The agent explores the codebase, plans the edits, applies them inside an isolated sandbox, and raises a pull request through the GitHub API — no local setup required.
 
 ## Key Features
 
-- **Intelligent Code Analysis** – Deep understanding of your codebase using advanced language models
-- **Automated File Editing** – Makes precise, context-aware edits to your code
-- **Pull Request Automation** – Creates and manages PRs directly on GitHub
-- **Secure Sandbox Execution** – Runs safely in Vercel's isolated environment
-- **Real-time Collaboration** – Watch the AI work in real-time as it processes your requests
+- **GitHub OAuth** – Sign in with GitHub and clone any repository you have access to
+- **Isolated Execution** – Every task runs in a Vercel Sandbox, keeping generated code away from the host environment
+- **Agentic Tool Use** – The model reads files, searches the codebase, runs commands, and edits code step by step
+- **Pull Request Automation** – Changes land on a new branch and are opened as a PR via the GitHub API
+- **Live Progress** – Watch the agent work in real time as it explores and modifies the repository
 
 ## Tech Stack
 
-- **AI Model**: GPT-4.1 with function calling
-- **Runtime**: Vercel Serverless Functions
-- **Integration**: GitHub API for PR management
+- **AI Model**: DeepSeek V4.1 Flash via OpenRouter
+- **AI SDK**: Vercel AI SDK with agentic tool calling
+- **Runtime**: Vercel Sandbox for isolated code execution
+- **Integration**: GitHub OAuth and GitHub API for repository access and PR creation
 - **Frontend**: Next.js with TypeScript
 
 ## How It Works
 
-1. Connect your GitHub repository
-2. Describe the changes you want to make
-3. The agent analyzes your codebase
-4. Review and approve the suggested changes
-5. PR is automatically created
+1. Sign in with GitHub and select a repository
+2. Describe the change you want in natural language
+3. The agent clones the repo in a sandbox and explores the codebase
+4. It plans and applies the edits, running commands to verify its work
+5. A pull request is created with the finished changes
 
 ## Architecture
 
 The system uses a multi-step pipeline:
-- **Code Parsing** – AST-based analysis for accurate code understanding
-- **Context Building** – Relevant files and dependencies are gathered
-- **Change Planning** – AI plans the modifications step by step
-- **Execution** – Changes are applied with full version control
+
+- **Sandbox Setup** – The selected repository is cloned into an isolated Vercel Sandbox
+- **Context Building** – The agent searches and reads relevant files and dependencies
+- **Change Planning** – The model plans the modification step by step
+- **Execution** – Edits and commands run inside the sandbox with full version control
+- **Delivery** – Changes are pushed to a branch and opened as a pull request
 
 ---
 
-*Built with passion for developer productivity and AI-assisted development.*
+*Built with a focus on developer productivity and agentic AI.*

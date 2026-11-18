@@ -1,11 +1,7 @@
 import { useActiveSectionContext } from '@/context/active-session-context';
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useInView } from 'react-intersection-observer';
 import { SectionName } from './types';
-
-type useSectionInViewProps = {
-  sectionName: SectionName;
-}
 
 function useSectionInView(
   sectionName: SectionName,

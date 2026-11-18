@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import SectionHeading from "./section-heading";
 import { projectsData } from "@/lib/data";
 import Project from "./project";
@@ -17,9 +18,11 @@ function Projects() {
       {/* Mobile Swipe Hint */}
       <div className="flex sm:hidden justify-center items-center gap-2 mb-6 text-stone-400 dark:text-stone-500 text-sm">
         <span>Swipe to explore</span>
-        <img
+        <Image
           src="/emojis/backhand-pointing-right.webp"
           alt="Swipe right"
+          width={24}
+          height={24}
           className="w-6 h-6"
         />
       </div>

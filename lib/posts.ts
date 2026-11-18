@@ -16,12 +16,19 @@ export interface Post extends PostMeta {
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
+type FrontmatterValue = string | string[];
+type Frontmatter = Record<string, FrontmatterValue>;
+
+function stringValue(value: FrontmatterValue | undefined): string | undefined {
+    return typeof value === "string" ? value : undefined;
+}
+
 /**
  * Parse frontmatter from markdown content.
  * Expects --- delimited YAML-style frontmatter at the top.
  */
 function parseFrontmatter(fileContent: string): {
-    meta: Record<string, any>;
+    meta: Frontmatter;
     content: string;
 } {
     const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
@@ -33,7 +40,7 @@ function parseFrontmatter(fileContent: string): {
 
     const rawMeta = match[1];
     const content = match[2];
-    const meta: Record<string, any> = {};
+    const meta: Frontmatter = {};
 
     for (const line of rawMeta.split("\n")) {
         const colonIndex = line.indexOf(":");
@@ -84,11 +91,11 @@ export function getAllPosts(): PostMeta[] {
 
         return {
             slug,
-            title: meta.title || slug,
-            description: meta.description || "",
-            date: meta.date || "",
+            title: stringValue(meta.title) || slug,
+            description: stringValue(meta.description) || "",
+            date: stringValue(meta.date) || "",
             tags: Array.isArray(meta.tags) ? meta.tags : [],
-            author: meta.author || "",
+            author: stringValue(meta.author) || "",
         };
     });
 
@@ -119,11 +126,11 @@ export function getPostBySlug(slug: string): Post | null {
 
     return {
         slug,
-        title: meta.title || slug,
-        description: meta.description || "",
-        date: meta.date || "",
+        title: stringValue(meta.title) || slug,
+        description: stringValue(meta.description) || "",
+        date: stringValue(meta.date) || "",
         tags: Array.isArray(meta.tags) ? meta.tags : [],
-        author: meta.author || "",
+        author: stringValue(meta.author) || "",
         content,
     };
 }

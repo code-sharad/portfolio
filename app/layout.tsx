@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   title: "Sharad Bhadait",
   description:
-    "Sharad Bhadait is a software engineer building full-stack web applications and backend systems with TypeScript, Node.js, PostgreSQL, and MongoDB — REST APIs, payments, async job processing, and LLM-powered products.",
+    "Sharad Bhadait is a full-stack software engineer building web applications with React, Next.js, Node.js, Express, PostgreSQL, and MongoDB — Stripe payments, OAuth integrations, async job processing, and LLM-powered products.",
   icons: {
     icon: [
       { url: '/favicon/favicon.ico', sizes: '32x32' },
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sharad Bhadait",
     description:
-      "Software engineer building web applications and backend systems — REST APIs, payment workflows, third-party integrations, and LLM-powered applications.",
+      "Full-stack software engineer building web applications with React, Next.js, Node.js, Express, PostgreSQL, and MongoDB — payment workflows, OAuth integrations, and AI products built with Groq, OpenRouter, and LangChain.",
     type: "website",
     url: "https://iamsharad.in",
   },
@@ -74,7 +74,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth overflow-x-hidden">
+    <html lang="en" className="!scroll-smooth overflow-x-hidden" suppressHydrationWarning>
+      <head>
+        <script
+          // Applies the stored theme before first paint to avoid a flash of the wrong theme.
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var stored=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",stored!=="light");}catch(e){document.documentElement.classList.add("dark");}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${outfit.className} ${garamond.variable} bg-stone-100 text-stone-950 relative dark:bg-stone-950 dark:text-stone-50 dark:text-opacity-100 mx-auto overflow-x-hidden`}
       >

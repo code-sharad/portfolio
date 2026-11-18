@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import useSectionInView from "@/lib/hooks";
@@ -31,9 +32,11 @@ function About() {
       <SectionHeading>
         <span className="inline-flex items-center gap-2">
           About
-          <img
+          <Image
             src="/emojis/technologist.webp"
             alt="Technologist"
+            width={36}
+            height={36}
             className="w-8 h-8 sm:w-9 sm:h-9"
           />
         </span>
@@ -42,34 +45,34 @@ function About() {
       <div className="space-y-6">
         {/* Intro paragraph */}
         <p className="text-stone-600 dark:text-stone-400 leading-[1.8] text-[1.0625rem]">
-          I&apos;m a software engineer with a B.Tech in Electronics &amp; Computer
-          Engineering from the{" "}
-          <Highlight>Maharashtra Institute of Technology</Highlight> (2022–2026).
-          I build web applications and backend systems with{" "}
-          <Highlight>TypeScript, Node.js, PostgreSQL, and MongoDB</Highlight>.
-          From REST APIs and payment workflows to third-party integrations and
-          async job processing, I care about the backend as much as the pixels —
-          with a strong foundation in system design and hands-on experience with{" "}
-          <Highlight>AWS and GCP</Highlight>.
+          I&apos;m a full-stack software engineer with a B.Tech in Electronics &amp;
+          Computer Engineering from the{" "}
+          <Highlight>Maharashtra Institute of Technology</Highlight> (Nov 2022–June 2026).
+          I build web applications with{" "}
+          <Highlight>React, Next.js, Node.js, Express, PostgreSQL, and MongoDB</Highlight> —
+          from REST APIs and Stripe payment workflows to OAuth integrations and
+          async job processing with BullMQ. I&apos;m available immediately and open
+          to remote roles.
         </p>
 
         {/* Core interests */}
         <p className="text-stone-600 dark:text-stone-400 leading-[1.8] text-[1.0625rem]">
           What excites me most is the intersection of{" "}
           <Highlight>AI and software engineering</Highlight>
-          . I&apos;m exploring agentic AI systems and how large language models can create
-          smarter, more adaptive applications. From automated workflows to intelligent assistants—
-          I believe AI will fundamentally change how we build and interact with software.
+          . I&apos;ve built LLM-powered products with Groq, OpenRouter, LangChain,
+          LangSmith, and the Vercel AI SDK — from an AI coding agent that clones a
+          repo, edits the code, and opens a pull request, to a form builder that
+          turns a prompt into a working form. I believe AI will fundamentally
+          change how we build and interact with software.
         </p>
 
         {/* Technical depth */}
         <p className="text-stone-600 dark:text-stone-400 leading-[1.8] text-[1.0625rem]">
           I care about the details: clean architecture, type safety, and developer experience.
-          I&apos;ve worked with Docker, cloud platforms, and modern CI/CD pipelines to ship
-          production-grade applications. For me, great software is about{" "}
-          <Highlight>solving problems elegantly</Highlight>—not just making things work.
-          When I&apos;m not coding, you&apos;ll find me reading about personal development,
-          playing badminton, or exploring new anime series.
+          I&apos;ve shipped with Docker, AWS, GCP, and Git/GitHub workflows, and I like
+          problems that need <Highlight>thoughtful system design</Highlight>—not just
+          code that works. When I&apos;m not coding, you&apos;ll find me reading about
+          personal development, playing badminton, or exploring new anime series.
         </p>
 
 

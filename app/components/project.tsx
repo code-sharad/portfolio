@@ -1,17 +1,22 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useScroll } from "framer-motion";
 import { useRef } from "react";
 import { motion, useTransform } from "framer-motion";
-import { projectsData } from "@/lib/data";
 import { BsArrowUpRight } from "react-icons/bs";
 
-function Project(props: ProjectProps) {
-  const { title, description, tags, imageUrl } = props;
-  const url = (props as any).url as string | undefined;
-  const slug = (props as any).slug as string | undefined;
+type ProjectProps = {
+  title: string;
+  description: string;
+  tags: readonly string[];
+  imageUrl: StaticImageData;
+  url?: string;
+  slug?: string;
+};
+
+function Project({ title, description, tags, imageUrl, url, slug }: ProjectProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -108,7 +113,5 @@ function Project(props: ProjectProps) {
     </motion.article>
   );
 }
-
-type ProjectProps = (typeof projectsData)[number] & { url?: string };
 
 export default Project;

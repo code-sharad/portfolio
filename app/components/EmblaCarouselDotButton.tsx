@@ -1,8 +1,7 @@
 import React, {
     ComponentPropsWithRef,
     useCallback,
-    useEffect,
-    useState
+    useSyncExternalStore
 } from 'react'
 import { EmblaCarouselType } from 'embla-carousel'
 
@@ -15,36 +14,44 @@ type UseDotButtonType = {
 export const useDotButton = (
     emblaApi: EmblaCarouselType | undefined
 ): UseDotButtonType => {
-    const [selectedIndex, setSelectedIndex] = useState(0)
-    const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
+    // Embla is an external store: subscribe to its events and read snapshots
+    // instead of copying its state into React state via an effect.
+    const subscribe = useCallback(
+        (onStoreChange: () => void) => {
+            if (!emblaApi) return () => {}
 
-    const onDotButtonClick = useCallback(
-        (index: number) => {
-            if (!emblaApi) return
-            emblaApi.scrollTo(index)
+            const handleChange = () => onStoreChange()
+            emblaApi.on('select', handleChange).on('reInit', handleChange)
+
+            return () => {
+                emblaApi.off('select', handleChange).off('reInit', handleChange)
+            }
         },
         [emblaApi]
     )
 
-    const onInit = useCallback((emblaApi: EmblaCarouselType) => {
-        setScrollSnaps(emblaApi.scrollSnapList())
-    }, [])
+    const selectedIndex = useSyncExternalStore(
+        subscribe,
+        () => emblaApi?.selectedScrollSnap() ?? 0,
+        () => 0
+    )
 
-    const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-        setSelectedIndex(emblaApi.selectedScrollSnap())
-    }, [])
+    const snapCount = useSyncExternalStore(
+        subscribe,
+        () => emblaApi?.scrollSnapList().length ?? 0,
+        () => 0
+    )
 
-    useEffect(() => {
-        if (!emblaApi) return
-
-        onInit(emblaApi)
-        onSelect(emblaApi)
-        emblaApi.on('init', onInit).on('reInit', onSelect).on('select', onSelect)
-    }, [emblaApi, onInit, onSelect])
+    const onDotButtonClick = useCallback(
+        (index: number) => {
+            emblaApi?.scrollTo(index)
+        },
+        [emblaApi]
+    )
 
     return {
         selectedIndex,
-        scrollSnaps,
+        scrollSnaps: Array.from({ length: snapCount }, (_, index) => index),
         onDotButtonClick
     }
 }

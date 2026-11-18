@@ -1,11 +1,6 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
-import { FaReact, } from "react-icons/fa";
-import { LuGraduationCap, LuBuilding } from "react-icons/lu";
-import corpcommentImg from "@/public/codeSharad.png";
-import rmtdevImg from "@/public/pythonprojects.png";
-import wordanalyticsImg from "@/public/airbnb.png";
-import summarize from "@/public/summarize.png";
+import { LuGraduationCap, LuBuilding, LuUsers, LuPresentation } from "react-icons/lu";
 import projecthub from "@/public/projecthubs.png";
 import invoice from "@/public/invoice-managemtn.png";
 import ecesa from "@/public/ecesa.png";
@@ -50,15 +45,31 @@ export const experiencesData = [
     description:
       "Bachelor of Technology in Electronics & Computer Engineering (CGPA: 7.65).",
     icon: React.createElement(LuGraduationCap),
-    date: "2022 - 2026",
+    date: "Nov 2022 - June 2026",
   },
   {
     title: "Arohi Softwares",
     location: "Remote, India",
     description:
-      "Built the frontend and backend for the Employee Management System (EMS).Developed product pages, categories, and filters for Apna Bazar. Designed and built the company website's UI using React.",
+      "Built the frontend and backend for the Employee Management System (EMS). Developed product pages, categories, and filters for Apna Bazar. Designed and built the company website's UI using React.",
     icon: React.createElement(LuBuilding),
     date: "June 2024 - Sept 2024",
+  },
+  {
+    title: "GDSC Web Development Lead",
+    location: "Google Developer Student Club",
+    description:
+      "Led Node.js, Express.js, and MongoDB workshops for 100+ students as the Web Development Lead of the Google Developer Student Club.",
+    icon: React.createElement(LuPresentation),
+    date: "Nov 2024 - Sept 2025",
+  },
+  {
+    title: "ECESA Vice President",
+    location: "Electronics & Computer Engineering Student Association",
+    description:
+      "Led a 15+ member team and built the ECESA website (Next.js, PostgreSQL, Razorpay) for registrations and payments of 200+ students per event.",
+    icon: React.createElement(LuUsers),
+    date: "Feb 2025 - Nov 2025",
   },
   {
     title: "Freelance Software Developer",
@@ -72,7 +83,7 @@ export const experiencesData = [
     title: "TechlyAssist",
     location: "Full Stack Developer Intern",
     description:
-      "Developed end-to-end Stripe payment integration with automated subscription management, JWT authentication, and RESTful API architecture for user onboarding. Integrated 5+ third-party OAuth services (Slack, Gmail, Trello, GitHub, Jira) with secure token encryption, asynchronous job processing using BullMQ, and error handling. Implemented LangSmith tracing and performance monitoring to improve debugging and identify bottlenecks in AI agent workflows.",
+      "Built Stripe payment integration with automated subscription management and a user onboarding system using REST APIs and JWT authentication. Integrated 5+ third-party OAuth services (Slack, Gmail, Trello, GitHub, Jira) with secure token encryption, error handling, and asynchronous job processing using BullMQ. Implemented LangSmith tracing and performance monitoring to debug and identify bottlenecks in AI agent workflows.",
     icon: React.createElement(CgWorkAlt),
     date: "Oct 2025 - Feb 2026",
   },
@@ -80,13 +91,29 @@ export const experiencesData = [
 
 export const projectsData = [
   {
-    title: "Coding Agent",
+    title: "AI Coding Agent",
     slug: "coding-agent",
     description:
-      "An AI-powered coding assistant that reads your codebase, edits files intelligently, and opens pull requests automatically. Runs in a secure Vercel sandbox and is powered by GPT-4.1 with tools for code editing, testing, and GitHub integration.",
-    tags: ["Agentic AI", "Generative AI", "GPT-4.1", "Vercel", "GitHub", "Automation"],
+      "An AI coding agent that clones a GitHub repository into an isolated Vercel Sandbox, explores and edits the codebase with agentic tools, and opens a pull request — powered by DeepSeek V4.1 Flash via OpenRouter.",
+    tags: ["Next.js", "DeepSeek V4.1", "OpenRouter", "AI SDK", "GitHub API", "Vercel Sandbox"],
     imageUrl: agent,
     url: "https://agent31.vercel.app"
+  },
+  {
+    title: "Appointment Booking Platform",
+    slug: "appointment-booking",
+    description: "A two-sided appointment platform where sellers define availability and buyers search, book, and manage appointments. Seller confirmation creates a Google Meet link and syncs the event to both calendars, with PostgreSQL transactions preventing double-booking.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Google Calendar API", "OAuth"],
+    imageUrl: appointmentBooking,
+    url: "https://appointment-booking2.vercel.app"
+  },
+  {
+    title: "AI Form Builder",
+    slug: "ai-form-generator",
+    description: "An LLM-powered form builder that turns natural-language prompts into dynamic forms — generating the schema, validation logic, and UI. Includes a drag-and-drop editor with live preview, a submission analytics dashboard, and Cloudinary file uploads.",
+    tags: ["Next.js", "TypeScript", "Qwen3.8-27B", "Groq", "LangChain", "Cloudinary", "Recharts"],
+    imageUrl: formGenerator,
+    url: "https://form-generator31.vercel.app"
   },
   {
     title: "PDF Q&A Chat Application",
@@ -95,22 +122,6 @@ export const projectsData = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind", "OpenAI", "LangChain", "Pinecone", "Vercel AI SDK"],
     imageUrl: pdfQaRag,
     url: "https://chat31.vercel.app"
-  },
-  {
-    title: "AI-Powered Form Generator",
-    slug: "ai-form-generator",
-    description: "An intelligent form builder that generates custom forms from natural language prompts. Features drag-and-drop form builder, real-time preview, submission analytics dashboard, and Cloudinary integration for file uploads.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "Express", "MongoDB", "JWT", "Cloudinary", "Recharts"],
-    imageUrl: formGenerator,
-    url: "https://form-generator31.vercel.app"
-  },
-  {
-    title: "Appointment Booking System",
-    slug: "appointment-booking",
-    description: "A full-stack appointment booking platform with Google Calendar integration, timezone support, and role-based management. Features real-time booking, automated calendar sync with Google Meet links, and OAuth authentication.",
-    tags: ["Next.js", "TypeScript", "NextAuth.js", "PostgreSQL", "Drizzle ORM", "Tailwind", "Google Calendar API"],
-    imageUrl: appointmentBooking,
-    url: "https://appointment-booking2.vercel.app"
   },
   {
     title: "Invoice Management System",
@@ -123,7 +134,7 @@ export const projectsData = [
   {
     title: "ECESA",
     slug: "ecesa",
-    description: "Developed a full-stack web platform for student enrollment in college workshops and events.",
+    description: "Full-stack registration and payments platform for college workshops and events, built as ECESA Vice President — powering registrations for 200+ students per event.",
     tags: ['React', 'Tailwind CSS', 'Next.js', 'PostgreSQL', 'Razorpay'],
     imageUrl: ecesa,
     url: "https://ecesa2.vercel.app"
@@ -148,29 +159,42 @@ export const projectsData = [
 ] as const;
 
 export const skillsData = [
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "SQL",
   "Java",
   "C++",
   "C",
-  "Bootstrap",
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
   "React",
   "Next.js",
   "Node.js",
-  "Git",
-  "Tailwind",
-  "MongoDB",
-  "Redux",
-  "REST API",
-  "Linux",
   "Express",
-  "Python",
+  "REST API",
+  "OAuth 2.0",
+  "JWT",
+  "BullMQ",
+  "Stripe",
+  "PostgreSQL",
+  "MongoDB",
+  "Drizzle ORM",
+  "LangChain",
+  "LangSmith",
+  "Groq",
+  "OpenRouter",
+  "Vercel AI SDK",
+  "Agentic AI",
+  "Tailwind",
+  "shadcn/ui",
+  "HTML",
+  "CSS",
+  "Redux",
   "Framer Motion",
   "Figma",
   "Docker",
+  "Git",
+  "Linux",
   "AWS",
-  "DigitalOcean",
-  "Azure"
+  "GCP",
+  "DigitalOcean"
 ] as const;
