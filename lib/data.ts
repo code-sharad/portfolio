@@ -51,7 +51,7 @@ export const experiencesData = [
     title: "Arohi Softwares",
     location: "Remote, India",
     description:
-      "Built the frontend and backend for the Employee Management System (EMS). Developed product pages, categories, and filters for Apna Bazar. Designed and built the company website's UI using React.",
+      "Built the frontend and backend for the Employee Management System (EMS). Developed product pages, categories, and filters for Apna Bazar, an e-commerce platform. Designed and built the company website's UI using React.",
     icon: React.createElement(LuBuilding),
     date: "June 2024 - Sept 2024",
   },
@@ -83,7 +83,7 @@ export const experiencesData = [
     title: "TechlyAssist",
     location: "Full Stack Developer Intern",
     description:
-      "Built Stripe payment integration with automated subscription management and a user onboarding system using REST APIs and JWT authentication. Integrated 5+ third-party OAuth services (Slack, Gmail, Trello, GitHub, Jira) with secure token encryption, error handling, and asynchronous job processing using BullMQ. Implemented LangSmith tracing and performance monitoring to debug and identify bottlenecks in AI agent workflows.",
+      "Built Stripe payment integration with automated subscription management and a user onboarding system using REST APIs and JWT authentication. Integrated 5 third-party OAuth services (Slack, Gmail, Trello, GitHub, Jira) with secure token encryption, error handling, and asynchronous job processing using BullMQ. Implemented LangSmith tracing and performance monitoring to debug and identify bottlenecks in AI agent workflows.",
     icon: React.createElement(CgWorkAlt),
     date: "Oct 2025 - Feb 2026",
   },

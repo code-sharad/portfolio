@@ -47,12 +47,13 @@ function About() {
         <p className="text-stone-600 dark:text-stone-400 leading-[1.8] text-[1.0625rem]">
           I&apos;m a full-stack software engineer with a B.Tech in Electronics &amp;
           Computer Engineering from the{" "}
-          <Highlight>Maharashtra Institute of Technology</Highlight> (Nov 2022–June 2026).
-          I build web applications with{" "}
-          <Highlight>React, Next.js, Node.js, Express, PostgreSQL, and MongoDB</Highlight> —
-          from REST APIs and Stripe payment workflows to OAuth integrations and
-          async job processing with BullMQ. I&apos;m available immediately and open
-          to remote roles.
+          <Highlight>Maharashtra Institute of Technology</Highlight> (Nov 2022–June 2026)
+          and nine months of full-stack internship experience. I build web
+          applications with{" "}
+          <Highlight>React, Next.js, Node.js, TypeScript, Express, PostgreSQL, and MongoDB</Highlight> —
+          from REST APIs and Stripe billing to five OAuth integrations and async
+          job processing with BullMQ. I&apos;m available immediately and open to
+          remote roles.
         </p>
 
         {/* Core interests */}
