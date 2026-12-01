@@ -53,6 +53,21 @@ pnpm lint       # ESLint
 
 Both `package-lock.json` and `pnpm-lock.yaml` are committed — prefer pnpm.
 
+## Changing the code
+
+Never touch `main`. Work on a branch, push the branch, and open a PR — the repo owner merges it.
+
+```bash
+git checkout -b <type>/<short-slug>   # e.g. chore/agent-pr-workflow
+git commit -m "..."
+git push -u origin HEAD
+gh pr create --fill
+```
+
+Why: Vercel's Git integration auto-builds `main`, so a direct push to `main` ships to
+production at <https://iamsharad.in> with no review. Also never run `vercel deploy`,
+`vercel --prod`, or call the Vercel API directly.
+
 ## Verification before finishing
 
 1. `npx tsc --noEmit` — must pass
