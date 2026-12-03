@@ -23,14 +23,19 @@ export async function generateMetadata({
         };
     }
 
+    const projectPath = `/project/${project.slug}`;
+
     return {
         title: `${project.title} | Sharad Bhadait`,
         description: project.description,
+        alternates: {
+            canonical: projectPath,
+        },
         openGraph: {
             title: project.title,
             description: project.description,
             type: "article",
-            url: `https://sharad31.vercel.app/project/${slug}`,
+            url: projectPath,
         },
     };
 }

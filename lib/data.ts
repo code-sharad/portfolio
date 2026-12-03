@@ -9,6 +9,7 @@ import agent from "@/public/agent.png";
 import pdfQaRag from "@/public/pdf_qa.png";
 import appointmentBooking from "@/public/appointment.png";
 import formGenerator from "@/public/ai_form.png";
+import stowLibrary from "@/public/stow-library.webp";
 
 export const links = [
   {
@@ -90,6 +91,15 @@ export const experiencesData = [
 ] as const;
 
 export const projectsData = [
+  {
+    title: "Stow Browser Extension",
+    slug: "stow-extension",
+    description:
+      "A local-first tab manager for Chrome and Firefox that saves open tabs to a searchable library before closing them. Restore a single tab or a whole list whenever you need it.",
+    tags: ["WXT", "React", "TypeScript", "IndexedDB"],
+    imageUrl: stowLibrary,
+    url: "https://stow-tabs.vercel.app/"
+  },
   {
     title: "AI Coding Agent",
     slug: "coding-agent",
