@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { links } from "@/lib/data";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/active-session-context";
 import { useEffect, useState } from "react";
@@ -44,6 +45,10 @@ const navIcons: Record<string, React.ReactNode> = {
 function Header() {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
+  const pathname = usePathname();
+  const currentSection = pathname === "/post" || pathname.startsWith("/post/")
+    ? "Posts"
+    : pathname.startsWith("/project/") ? "Projects" : activeSection;
   const [showMobileNav, setShowMobileNav] = useState(false);
 
   useEffect(() => {
@@ -87,13 +92,14 @@ function Header() {
                   "w-full flex outline-none items-center justify-center p-3 hover:text-stone-950 transition hover:dark:text-stone-300",
                   {
                     "text-stone-950 dark:text-stone-100":
-                      activeSection === link.name,
+                      currentSection === link.name,
                   }
                 )}
                 href={link.hash}
+                aria-current={currentSection === link.name ? (pathname === link.hash ? "page" : "location") : undefined}
               >
                 {link.name}
-                {link.name === activeSection && (
+                {link.name === currentSection && (
                   <motion.span
                     className="dark:bg-stone-800 bg-red-100 rounded-full absolute inset-0 -z-10"
                     layoutId="activeSection"
@@ -136,9 +142,9 @@ function Header() {
               {/* Subtle inner glow */}
               <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" />
 
-              <ul className="relative flex items-center gap-2 px-3 py-3">
+              <ul className="relative flex items-center gap-1.5 px-2 py-3">
                 {links.map((link) => {
-                  const isActive = activeSection === link.name;
+                  const isActive = currentSection === link.name;
                   return (
                     <li key={link.hash}>
                       <Link
@@ -147,6 +153,8 @@ function Header() {
                           setTimeOfLastClick(Date.now());
                         }}
                         href={link.hash}
+                        aria-label={link.name}
+                        aria-current={isActive ? (pathname === link.hash ? "page" : "location") : undefined}
                         className="relative block"
                       >
                         <motion.div
@@ -157,7 +165,7 @@ function Header() {
                               : "text-stone-500 hover:text-stone-300"
                           )}
                           animate={{
-                            width: isActive ? 88 : 48,
+                            width: isActive ? 88 : 44,
                             height: 48,
                             paddingLeft: isActive ? 14 : 0,
                             paddingRight: isActive ? 14 : 0,
