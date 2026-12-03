@@ -1,18 +1,87 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { experiencesData, projectsData, skillsData } from "@/lib/data";
+import { getAllPosts } from "@/lib/posts";
 import Intro from "./components/intro";
-import About from "./components/about";
-import Projects from "./components/projects";
-import Skills from "./components/skill";
-import Experience from "./components/experience";
+import Statement from "./components/statement";
 
 export default function Home() {
+  const posts = getAllPosts();
+
   return (
-    <main className="flex min-h-screen w-full max-w-full flex-col items-center justify-between p-4 sm:p-24 overflow-x-hidden">
+    <main id="main" tabIndex={-1}>
       <Intro />
-      {/* <SectionDivider /> */}
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
+      <section className="portfolio-section project-section" id="projects">
+        <div className="wrap">
+          <div className="section-heading">
+            <h2>Selected work</h2>
+            <p>Tools for writing code, booking appointments, and collecting information.</p>
+          </div>
+          <div className="project-grid grid">
+            {projectsData.map((project) => (
+              <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
+                <div className="project-image" data-visual>
+                  <Image src={project.imageUrl} alt={`${project.title} interface`} sizes="(max-width: 700px) 90vw, (max-width: 1050px) 44vw, 370px" />
+                </div>
+                <div className="project-title">
+                  <h3>{project.title}</h3>
+                  <ArrowUpRight size={21} aria-hidden />
+                </div>
+                <p>{project.tags.slice(0, 3).join(" · ")}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Statement />
+      <section className="portfolio-section experience-section" id="experience">
+        <div className="wrap">
+          <div className="section-heading"><h2>Experience</h2></div>
+          <ol className="experience-list">
+            {[...experiencesData].reverse().map((item) => (
+              <li key={item.title} className="experience-row">
+                <p className="experience-date">{item.date}</p>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p className="experience-location">{item.location}</p>
+                  <p>{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div id="skills" className="portfolio-skills">
+            <h3>Toolkit</h3>
+            <ul>{skillsData.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+      <section className="portfolio-section writing-section" id="writing">
+        <div className="wrap">
+          {posts.length > 0 && (
+            <>
+              <div className="section-heading">
+                <h2>Writing</h2>
+                <Link className="btn btn--secondary" href="/post">Browse all posts <ArrowRight size={17} aria-hidden /></Link>
+              </div>
+              {posts.slice(0, 3).map((post) => (
+                <Link key={post.slug} className="writing-row" href={`/post/${post.slug}`}>
+                  <div>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                  </div>
+                  <ArrowUpRight size={23} aria-hidden />
+                </Link>
+              ))}
+            </>
+          )}
+          <div className="contact-section" id="contact">
+            <h2>Let’s work together.</h2>
+            <p>Have a role or a project in mind?</p>
+            <a className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com">Email Sharad <ArrowUpRight size={18} aria-hidden /></a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

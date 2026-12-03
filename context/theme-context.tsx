@@ -32,14 +32,14 @@ function getTheme(): Theme {
 }
 
 function getServerTheme(): Theme {
-  return "dark";
+  return "light";
 }
 
 function subscribe(onStoreChange: () => void) {
   const handleStorage = (event: StorageEvent) => {
     if (event.key !== THEME_STORAGE_KEY) return;
 
-    const nextTheme: Theme = event.newValue === "light" ? "light" : "dark";
+    const nextTheme: Theme = event.newValue === "dark" ? "dark" : "light";
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     onStoreChange();
   };
@@ -55,7 +55,11 @@ function subscribe(onStoreChange: () => void) {
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
-  window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // The current tab can still change theme when storage is unavailable.
+  }
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 

@@ -70,7 +70,7 @@ export default async function ProjectPage({
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-stone-900 px-5 text-sm font-medium text-white transition-colors hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-white"
+                                    className="btn btn--primary"
                                 >
                                     Visit project
                                     <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -80,12 +80,11 @@ export default async function ProjectPage({
                         </div>
                     }
                 />
-                <div className="mt-6 overflow-hidden rounded-2xl border border-stone-300/80 bg-stone-200/60 dark:border-stone-800 dark:bg-stone-900 sm:mt-8">
+                <div className="project-image">
                     <Image
                         src={project.imageUrl}
                         alt={`Screenshot of ${project.title}`}
-                        sizes="(min-width: 72rem) 64rem, calc(100vw - 2.5rem)"
-                        className="h-auto max-h-[34rem] w-full object-contain"
+                        sizes="(max-width: 900px) 90vw, 830px"
                         loading="eager"
                     />
                 </div>
