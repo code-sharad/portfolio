@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, EB_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -16,11 +16,18 @@ import ThemeContextProvider from "@/context/theme-context";
 import ThemeSwitch from "./components/theme-switch";
 import SplashScreen from "./components/splash-screen";
 
-const outfit = Outfit({ subsets: ["latin"] });
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+});
+const garamond = localFont({
+  src: [
+    { path: "./fonts/eb-garamond-latin.woff2", weight: "400 800", style: "normal" },
+    { path: "./fonts/eb-garamond-italic-latin.woff2", weight: "400 800", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
   variable: "--font-garamond",
 });
 
