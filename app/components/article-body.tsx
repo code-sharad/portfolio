@@ -97,7 +97,7 @@ export default async function ArticleBody({
           </nav>
         </>
       )}
-      <div className="prose-reset min-w-0 max-w-2xl lg:col-start-1 lg:row-start-1">
+      <div className="prose-reset reading-body min-w-0 max-w-2xl lg:col-start-1 lg:row-start-1">
         {content}
       </div>
     </div>

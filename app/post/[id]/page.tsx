@@ -21,6 +21,7 @@ export async function generateMetadata({
     return {
         title: `${post.title} | Sharad Bhadait`,
         description: post.description,
+        alternates: { canonical: `/post/${id}` },
         openGraph: {
             title: post.title,
             description: post.description,
@@ -54,9 +55,9 @@ export default async function PostPage({
                     description={post.description}
                     details={
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600 dark:text-stone-400">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 eyebrow">
                                 {post.author && (
-                                    <span className="font-medium text-stone-900 dark:text-stone-100">
+                                    <span className="font-medium">
                                         {post.author}
                                     </span>
                                 )}
