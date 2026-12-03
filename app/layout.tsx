@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f2eb",
+  themeColor: "#fbf3e8",
 };
 import "./globals.css";
 import "./portfolio.css";

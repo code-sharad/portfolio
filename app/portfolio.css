@@ -1,19 +1,19 @@
 :root {
-  --p-bg: #f5f2eb;
-  --p-surface: #eae6dd;
-  --p-ink: #232420;
-  --p-muted: #504c43;
-  --p-accent: #4b5c42;
-  --p-accent-ink: #f5f2eb;
-  --p-action: #4b5c42;
-  --p-action-ink: #f5f2eb;
-  --p-inv-bg: #232420;
-  --p-inv-surface: #2f302c;
-  --p-inv-ink: #f5f2eb;
-  --p-inv-muted: #c5c0b4;
-  --p-inv-accent: #cbdaa6;
-  --p-inv-action: #cbdaa6;
-  --p-inv-action-ink: #232420;
+  --p-bg: #fbf3e8;
+  --p-surface: #f1e2d3;
+  --p-ink: #2c201d;
+  --p-muted: #59423a;
+  --p-accent: #983f29;
+  --p-accent-ink: #fbf3e8;
+  --p-action: #983f29;
+  --p-action-ink: #fbf3e8;
+  --p-inv-bg: #2c201d;
+  --p-inv-surface: #3c2b25;
+  --p-inv-ink: #fbf3e8;
+  --p-inv-muted: #dfc5b5;
+  --p-inv-accent: #f5ad8b;
+  --p-inv-action: #f5ad8b;
+  --p-inv-action-ink: #2c201d;
   --display-weight: 400;
   --display-tracking: -.055em;
   --content-width: 75rem;
@@ -101,15 +101,15 @@ body:has(.portfolio-hero) .portfolio-header {
 }
 
 .portfolio-brand span, .hero-name > span { color: var(--accent); }
-.portfolio-nav, .header-actions, .footer-inner nav {
+.portfolio-nav, .header-actions, .social-links {
   display: flex;
   align-items: center;
   gap: clamp(.7rem, 2.6vw, 2.2rem);
 }
 
 .header-actions { justify-self: end; gap: .55rem; }
-.portfolio-nav a, .footer-inner nav a { min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; }
-.portfolio-nav a, .footer-inner nav a, .back-link { font-size: .94rem; }
+.portfolio-nav a, .social-links a { min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; }
+.portfolio-nav a, .social-links a, .back-link { font-size: .94rem; }
 .portfolio-nav a:hover, .footer-inner a:hover, .back-link:hover { color: var(--accent); }
 
 .btn {
@@ -162,17 +162,19 @@ body:has(.portfolio-hero) .portfolio-header {
 .hero-role { display: block; margin-top: 2rem; font-size: clamp(1.22rem, 2.3vw, 1.65rem); font-weight: 500; }
 .hero-lead { margin-top: .6rem; max-width: 37ch; color: var(--muted); font-size: 1.095rem; line-height: 1.55; }
 .portfolio-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.65rem; }
+.hero-copy .social-links { margin-top: .65rem; gap: 1.25rem; color: var(--muted); }
+
 .hero-portrait {
   position: relative;
   align-self: center;
   justify-self: end;
-  width: min(100%, 28rem);
+  width: min(100%, 20rem);
   aspect-ratio: 1;
   display: grid;
   align-items: end;
   overflow: clip;
   isolation: isolate;
-  background: #daddcb;
+  background: #ebc5ae;
   border-radius: var(--radius-portfolio);
 }
 
@@ -180,7 +182,7 @@ body:has(.portfolio-hero) .portfolio-header {
   content: "";
   width: 69%;
   aspect-ratio: 1;
-  border: 1px solid #a5af99;
+  border: 1px solid #bd795d;
   border-radius: 50%;
   position: absolute;
   inset: 11% auto auto 15.5%;
@@ -308,9 +310,7 @@ body:has(.portfolio-hero) .portfolio-header {
   .hero-role { margin-top: 1.3rem; }
   .hero-lead { font-size: 1rem; }
   .portfolio-actions { margin-top: 1rem; }
-  .hero-portrait { justify-self: start; width: min(100%, 24rem); height: clamp(12rem, 28svh, 19rem); aspect-ratio: auto; }
-  .hero-portrait::before { width: 52%; inset: 10% auto auto 24%; }
-  .hero-portrait img { width: auto; height: 100%; justify-self: center; object-fit: contain; }
+  .hero-portrait { justify-self: start; width: min(100%, 10rem); }
   .hero-meta { flex-wrap: wrap; font-size: .64rem; padding-block: 1rem; }
   .section-heading { align-items: start; flex-direction: column; }
   .project-grid { grid-template-columns: 1fr; }
