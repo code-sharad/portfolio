@@ -1,0 +1,19 @@
+# Stow Browser Extension
+
+Stow gives open tabs a place to go when you need to clear your browser window. Save a window from the toolbar, then find those tabs by title, URL, or domain and reopen them when you want to pick up where you left off.
+
+![Stow’s library showing saved tabs organized into Docs, Design, and Build lists](/stow-library.webp)
+
+## How it works
+
+- **Save what you need.** Stow a single tab, selected tabs, or one or more windows. Browser tab groups become separate lists with their names and colors preserved.
+- **Find and restore tabs.** Search the library and reopen a tab, a selection, or a whole list in the current window or a new one.
+- **Bring your existing tabs.** Import OneTab text exports, Markdown lists, or bookmark HTML. Export a JSON backup or copy a list as Markdown.
+
+## Saving tabs safely
+
+The Manifest V3 background worker verifies that the tabs have been saved to IndexedDB before closing them. It also records restore progress so an interrupted restore can resume. The React interface uses MiniSearch to search the library locally, and Dexie handles IndexedDB transactions.
+
+Stow is built with WXT and TypeScript for Chrome and Firefox. Saved tabs stay in the browser profile, and the extension requires no account or server.
+
+[View the source code and installation instructions on GitHub](https://github.com/code-sharad/stow).
