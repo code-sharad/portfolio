@@ -4,6 +4,7 @@ import ThemeSwitch from "./theme-switch";
 export default function Header() {
   return (
     <header className="nav portfolio-header">
+      <a className="portfolio-skip" href="#main">Skip to content</a>
       <div className="wrap header-inner">
         <Link href="/" className="portfolio-brand" aria-label="Sharad Bhadait, home">sharad<span>.</span></Link>
         <nav aria-label="Main navigation" className="portfolio-nav">

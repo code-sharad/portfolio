@@ -89,12 +89,11 @@ export default function RootLayout({
         }} />
       </head>
       <body className={`${outfit.className} ${outfit.variable} ${garamond.variable}`}>
-        <a className="portfolio-skip" href="#main">Skip to content</a>
         <ThemeContextProvider>
           <Header />
           {children}
           <Footer />
-          <Analytics />
+          {process.env.VERCEL && <Analytics />}
         </ThemeContextProvider>
       </body>
     </html>

@@ -22,7 +22,7 @@ export default function Home() {
             {projectsData.map((project) => (
               <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
                 <div className="project-image" data-visual>
-                  <Image src={project.imageUrl} alt={`${project.title} interface`} sizes="(max-width: 700px) 90vw, (max-width: 1050px) 44vw, 370px" />
+                  <Image src={project.preview} alt={`${project.title} interface`} unoptimized />
                 </div>
                 <div className="project-title">
                   <h3>{project.title}</h3>
@@ -76,7 +76,7 @@ export default function Home() {
             </>
           )}
           <div className="contact-section" id="contact">
-            <h2>Let’s work together.</h2>
+            {posts.length > 0 ? <h3>Let’s work together.</h3> : <h2>Let’s work together.</h2>}
             <p>Have a role or a project in mind?</p>
             <a className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com">Email Sharad <ArrowUpRight size={18} aria-hidden /></a>
           </div>
