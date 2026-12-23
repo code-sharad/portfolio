@@ -78,7 +78,7 @@ export default function Home() {
           <div className="contact-section" id="contact">
             {posts.length > 0 ? <h3>Let’s work together.</h3> : <h2>Let’s work together.</h2>}
             <p>Have a role or a project in mind?</p>
-            <a className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com">Email Sharad <ArrowUpRight size={18} aria-hidden /></a>
+            <a className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com" data-analytics-event="email_clicked" data-analytics-location="contact">Email Sharad <ArrowUpRight size={18} aria-hidden /></a>
           </div>
         </div>
       </section>

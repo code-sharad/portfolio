@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import AnalyticsClickTracker from "./components/analytics";
+
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -90,6 +92,7 @@ export default function RootLayout({
       </head>
       <body className={`${outfit.className} ${outfit.variable} ${garamond.variable}`}>
         <ThemeContextProvider>
+          <AnalyticsClickTracker />
           <Header />
           {children}
           <Footer />

@@ -9,9 +9,16 @@ const profiles = [
 export default function SocialLinks({ label }: { label: string }) {
   return (
     <nav aria-label={label} className="social-links">
-      {profiles.map(({ label, href }) => (
-        <a key={label} className="m-link" href={href}>
-          {label} <ArrowUpRight size={14} aria-hidden />
+      {profiles.map(({ label: platform, href }) => (
+        <a
+          key={platform}
+          className="m-link"
+          href={href}
+          data-analytics-event="social_clicked"
+          data-analytics-platform={platform.toLowerCase()}
+          data-analytics-location={label}
+        >
+          {platform} <ArrowUpRight size={14} aria-hidden />
         </a>
       ))}
     </nav>
