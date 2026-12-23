@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { TrackedAnchor } from "./tracked-link";
 
 const profiles = [
   { label: "GitHub", href: "https://github.com/code-sharad" },
@@ -9,10 +10,16 @@ const profiles = [
 export default function SocialLinks({ label }: { label: string }) {
   return (
     <nav aria-label={label} className="social-links">
-      {profiles.map(({ label, href }) => (
-        <a key={label} className="m-link" href={href}>
-          {label} <ArrowUpRight size={14} aria-hidden />
-        </a>
+      {profiles.map(({ label: platform, href }) => (
+        <TrackedAnchor
+          key={platform}
+          className="m-link"
+          href={href}
+          event="social_link_clicked"
+          properties={{ platform, location: label }}
+        >
+          {platform} <ArrowUpRight size={14} aria-hidden />
+        </TrackedAnchor>
       ))}
     </nav>
   );

@@ -5,6 +5,7 @@ import { experiencesData, projectsData, skillsData } from "@/lib/data";
 import { getAllPosts } from "@/lib/posts";
 import Intro from "./components/intro";
 import Statement from "./components/statement";
+import { TrackedAnchor, TrackedLink } from "./components/tracked-link";
 
 export default function Home() {
   const posts = getAllPosts();
@@ -20,7 +21,13 @@ export default function Home() {
           </div>
           <div className="project-grid grid">
             {projectsData.map((project) => (
-              <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
+              <TrackedLink
+                className="card portfolio-card"
+                key={project.slug}
+                href={`/project/${project.slug}`}
+                event="project_opened"
+                properties={{ project_slug: project.slug, project_title: project.title, source: "project_grid" }}
+              >
                 <div className="project-image" data-visual>
                   <Image src={project.preview} alt={`${project.title} interface`} unoptimized />
                 </div>
@@ -29,7 +36,7 @@ export default function Home() {
                   <ArrowUpRight size={21} aria-hidden />
                 </div>
                 <p>{project.tags.slice(0, 3).join(" · ")}</p>
-              </Link>
+              </TrackedLink>
             ))}
           </div>
         </div>
@@ -65,20 +72,26 @@ export default function Home() {
                 <Link className="btn btn--secondary" href="/post">Browse all posts <ArrowRight size={17} aria-hidden /></Link>
               </div>
               {posts.slice(0, 3).map((post) => (
-                <Link key={post.slug} className="writing-row" href={`/post/${post.slug}`}>
+                <TrackedLink
+                  key={post.slug}
+                  className="writing-row"
+                  href={`/post/${post.slug}`}
+                  event="blog_post_opened"
+                  properties={{ post_slug: post.slug }}
+                >
                   <div>
                     <h3>{post.title}</h3>
                     <p>{post.description}</p>
                   </div>
                   <ArrowUpRight size={23} aria-hidden />
-                </Link>
+                </TrackedLink>
               ))}
             </>
           )}
           <div className="contact-section" id="contact">
             {posts.length > 0 ? <h3>Let’s work together.</h3> : <h2>Let’s work together.</h2>}
             <p>Have a role or a project in mind?</p>
-            <a className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com">Email Sharad <ArrowUpRight size={18} aria-hidden /></a>
+            <TrackedAnchor className="btn btn--primary" href="mailto:bhadaitsharad7@gmail.com" event="contact_email_clicked">Email Sharad <ArrowUpRight size={18} aria-hidden /></TrackedAnchor>
           </div>
         </div>
       </section>

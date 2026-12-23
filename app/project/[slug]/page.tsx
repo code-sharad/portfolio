@@ -7,6 +7,8 @@ import path from "path";
 import type { Metadata } from "next";
 import ArticleBody from "@/app/components/article-body";
 import { ArticleHeader, ArticleTags, ReadingPage } from "@/app/components/article-layout";
+import { TrackedAnchor } from "@/app/components/tracked-link";
+import { logToPostHog } from "@/lib/posthog-logger";
 
 // Generate dynamic metadata for each project page
 export async function generateMetadata({
@@ -51,6 +53,9 @@ export default async function ProjectPage({
     const filePath = path.join(process.cwd(), "content", `${slug}.mdx`);
 
     if (!project || !fs.existsSync(filePath)) {
+        if (project) {
+            logToPostHog("project case study content file missing", { project_slug: project.slug }, "warn");
+        }
         notFound();
     }
 
@@ -66,15 +71,17 @@ export default async function ProjectPage({
                     details={
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
                             {project.url && (
-                                <a
+                                <TrackedAnchor
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn btn--primary"
+                                    event="project_external_link_clicked"
+                                    properties={{ project_slug: project.slug, project_title: project.title }}
                                 >
                                     Visit project
                                     <ArrowUpRight aria-hidden="true" className="size-4" />
-                                </a>
+                                </TrackedAnchor>
                             )}
                             <ArticleTags tags={project.tags} />
                         </div>

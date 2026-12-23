@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { projectsData } from "@/lib/data";
 import portrait from "@/public/sharad-unbac.png";
 import SocialLinks from "./social-links";
+import { TrackedAnchor, TrackedLink } from "./tracked-link";
 
 const featuredProject = projectsData.find(({ slug }) => slug === "stow-extension");
 
@@ -20,7 +20,7 @@ export default function Intro() {
           <p className="hero__lead hero-lead">I build web apps from database to deployment, including payment workflows, booking systems, and AI tools.</p>
           <div className="portfolio-actions">
             <a className="btn btn--primary" href="#projects">View projects <ArrowDown size={17} aria-hidden /></a>
-            <a className="btn btn--secondary" href="/Sharad_Bhadait_CV.pdf" download>Download CV <Download size={17} aria-hidden /></a>
+            <TrackedAnchor className="btn btn--secondary" href="/Sharad_Bhadait_CV.pdf" download event="cv_downloaded">Download CV <Download size={17} aria-hidden /></TrackedAnchor>
           </div>
           <div className="hero-profile">
             <Image className="hero-avatar" src={portrait} alt="" width={48} height={48} />
@@ -28,7 +28,13 @@ export default function Intro() {
           </div>
         </div>
         {featuredProject && (
-          <Link href={`/project/${featuredProject.slug}`} className="card hero-feature" data-enter-media>
+          <TrackedLink
+            href={`/project/${featuredProject.slug}`}
+            className="card hero-feature"
+            data-enter-media
+            event="project_opened"
+            properties={{ project_slug: featuredProject.slug, project_title: featuredProject.title, source: "hero_featured" }}
+          >
             <div className="hero-feature-copy">
               <p className="eyebrow">Featured project</p>
               <h2>{featuredProject.title}</h2>
@@ -38,7 +44,7 @@ export default function Intro() {
               <Image src={featuredProject.preview} alt="Stow’s searchable library of saved tabs" preload unoptimized />
             </div>
             <span className="hero-feature-link">Read the case study <ArrowUpRight size={16} aria-hidden /></span>
-          </Link>
+          </TrackedLink>
         )}
         <div className="hero-meta">
           <span>Based in Maharashtra, India</span>
