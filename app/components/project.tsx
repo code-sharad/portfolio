@@ -90,6 +90,8 @@ function Project({ title, description, tags, imageUrl, url, slug }: ProjectProps
                 rel="noopener noreferrer"
                 aria-label={`${title} — view live demo`}
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-full hover:bg-stone-800 dark:hover:bg-white transition-colors"
+                data-analytics-event="project_live_clicked"
+                data-analytics-slug={slug}
               >
                 View Live
                 <BsArrowUpRight className="w-3.5 h-3.5" />
@@ -100,6 +102,8 @@ function Project({ title, description, tags, imageUrl, url, slug }: ProjectProps
                 href={`/project/${slug}`}
                 aria-label={`${title} — read case study`}
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors"
+                data-analytics-event="project_case_study_clicked"
+                data-analytics-slug={slug}
               >
                 Read More
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

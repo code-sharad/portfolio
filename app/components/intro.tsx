@@ -20,7 +20,7 @@ export default function Intro() {
           <p className="hero__lead hero-lead">I build web apps from database to deployment, including payment workflows, booking systems, and AI tools.</p>
           <div className="portfolio-actions">
             <a className="btn btn--primary" href="#projects">View projects <ArrowDown size={17} aria-hidden /></a>
-            <a className="btn btn--secondary" href="/Sharad_Bhadait_CV.pdf" download>Download CV <Download size={17} aria-hidden /></a>
+            <a className="btn btn--secondary" href="/Sharad_Bhadait_CV.pdf" data-analytics-event="cv_downloaded" data-analytics-location="hero" download>Download CV <Download size={17} aria-hidden /></a>
           </div>
           <div className="hero-profile">
             <Image className="hero-avatar" src={portrait} alt="" width={48} height={48} />
