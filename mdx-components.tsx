@@ -40,14 +40,20 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
             <li className="leading-relaxed">{children}</li>
         ),
         // Links
-        a: ({ href, children }) => (
-            <Link
-                href={href || '#'}
-                className="text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-            >
-                {children}
-            </Link>
-        ),
+        a: ({ href, children }) => {
+            const isExternal = href?.startsWith('http://') || href?.startsWith('https://')
+
+            return (
+                <Link
+                    href={href || '#'}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className="text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+                >
+                    {children}
+                </Link>
+            )
+        },
         // Code
         code: ({ children }) => (
             <code className="bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 rounded text-sm font-mono text-stone-800 dark:text-stone-200">
