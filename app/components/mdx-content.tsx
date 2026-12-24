@@ -88,9 +88,13 @@ function ListItem(props: React.ComponentPropsWithoutRef<"li">) {
 }
 
 function Anchor({ href, ...props }: React.ComponentPropsWithoutRef<"a">) {
+  const isExternal = href?.startsWith("http://") || href?.startsWith("https://");
+
   return (
     <Link
       href={href ?? "#"}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className="text-stone-900 dark:text-stone-100 font-medium underline decoration-stone-300 dark:decoration-stone-600 underline-offset-[3px] decoration-1 hover:decoration-stone-500 dark:hover:decoration-stone-400 transition-colors wrap-anywhere"
       {...props}
     />
