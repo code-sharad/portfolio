@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { experiencesData, featuredProject, projectsData, skillsData } from "@/lib/data";
+import { experiencesData, featuredProject, projectCategories, projectsData, skillsData } from "@/lib/data";
 import { getAllPosts } from "@/lib/posts";
 import Intro from "./components/intro";
 import Statement from "./components/statement";
 
-const selectedProjects = projectsData.filter((project) => project.slug !== featuredProject.slug);
+const projectGroups = Object.entries(projectCategories).map(([id, title]) => ({
+  id: `projects-${id}`,
+  title,
+  projects: projectsData.filter((project) => project.category === id && project.slug !== featuredProject.slug),
+})).filter(({ projects }) => projects.length > 0);
 
 export default function Home() {
   const posts = getAllPosts();
@@ -18,22 +22,26 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <h2>Selected work</h2>
-            <p>Desktop and web tools for live captions, coding, scheduling, and more.</p>
           </div>
-          <div className="project-grid grid">
-            {selectedProjects.map((project) => (
-              <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
-                <div className="project-image" data-visual>
-                  <Image src={project.preview} alt={"imageAlt" in project ? project.imageAlt : `${project.title} interface`} unoptimized />
-                </div>
-                <div className="project-title">
-                  <h3>{project.title}</h3>
-                  <ArrowUpRight size={21} aria-hidden />
-                </div>
-                <p>{project.tags.slice(0, 3).join(" · ")}</p>
-              </Link>
-            ))}
-          </div>
+          {projectGroups.map(({ id, title, projects }) => (
+            <section className="project-group" key={id} aria-labelledby={id}>
+              <h3 className="project-group-title" id={id}>{title}</h3>
+              <div className="project-grid">
+                {projects.map((project) => (
+                  <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
+                    <div className="project-image" data-visual>
+                      <Image src={project.preview} alt={"imageAlt" in project ? project.imageAlt : `${project.title} interface`} unoptimized />
+                    </div>
+                    <div className="project-title">
+                      <h4>{project.title}</h4>
+                      <ArrowUpRight size={21} aria-hidden />
+                    </div>
+                    <p>{project.tags.slice(0, 3).join(" · ")}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       </section>
       <Statement />
