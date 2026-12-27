@@ -71,8 +71,8 @@ export default async function ProjectPage({
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn btn--primary"
-                                    data-analytics-event="project_live_clicked"
-                                    data-analytics-slug={slug}
+                                    data-umami-event="project_live_clicked"
+                                    data-umami-event-slug={slug}
                                 >
                                     Visit project
                                     <ArrowUpRight aria-hidden="true" className="size-4" />

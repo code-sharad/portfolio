@@ -17,9 +17,9 @@ export default function SocialLinks({ label }: { label: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${platform} (opens in a new tab)`}
-          data-analytics-event="social_clicked"
-          data-analytics-platform={platform.toLowerCase()}
-          data-analytics-location={label}
+          data-umami-event="social_clicked"
+          data-umami-event-platform={platform.toLowerCase()}
+          data-umami-event-location={label}
         >
           {platform} <ArrowUpRight size={14} aria-hidden />
         </a>

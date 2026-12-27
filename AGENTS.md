@@ -14,7 +14,7 @@ Personal portfolio and blog for Sharad Bhadait, live at <https://iamsharad.in>. 
 | Styling     | Tailwind CSS 4, shadcn/ui (Radix), custom "Stone" design system        |
 | Content     | MDX (`@next/mdx`, `next-mdx-remote`), Markdown posts                  |
 | Animation   | Framer Motion, Embla Carousel, pixel/splash-screen animations          |
-| Misc        | Vercel Analytics, react-icons, lucide-react, custom frontmatter parser (`lib/posts.ts`) |
+| Misc        | Umami Analytics, react-icons, lucide-react, custom frontmatter parser (`lib/posts.ts`) |
 
 ## Project structure
 
