@@ -103,9 +103,16 @@ export const experiencesData = [
   },
 ] as const;
 
+export const projectCategories = {
+  ai: "AI Tools",
+  desktop: "Desktop & Browser Tools",
+  web: "Web Apps",
+} as const;
+
 export const featuredProject = {
   title: "PhoneCam",
   slug: "phonecam",
+  category: "desktop",
   description: "Turn your Android phone into a Linux webcam and recorder over Wi-Fi or USB.",
   tags: ["Android", "Linux", "Camera2", "Python", "v4l2loopback"],
   imageUrl: phoneCamImage,
@@ -119,6 +126,7 @@ export const projectsData = [
   {
     title: "LiveSubs",
     slug: "livesubs",
+    category: "desktop",
     description: "A Linux desktop app that captions the audio playing on your computer, with a click-through overlay, offline transcription, and optional translation.",
     tags: ["Rust", "Wayland", "Whisper", "Rune", "PipeWire", "Fish Audio"],
     imageUrl: liveSubsImage,
@@ -129,6 +137,7 @@ export const projectsData = [
   {
     title: "AI Coding Agent",
     slug: "coding-agent",
+    category: "ai",
     description:
       "An AI coding agent that clones a GitHub repository into an isolated Vercel Sandbox, explores and edits the codebase with agentic tools, and opens a pull request — powered by DeepSeek V4.1 Flash via OpenRouter.",
     tags: ["Next.js", "DeepSeek V4.1", "OpenRouter", "AI SDK", "GitHub API", "Vercel Sandbox"],
@@ -139,6 +148,7 @@ export const projectsData = [
   {
     title: "Stow Browser Extension",
     slug: "stow-extension",
+    category: "desktop",
     description:
       "A local-first tab manager for Chrome and Firefox that saves open tabs to a searchable library before closing them. Restore a single tab or a whole list whenever you need it.",
     tags: ["WXT", "React", "TypeScript", "IndexedDB"],
@@ -149,6 +159,7 @@ export const projectsData = [
   {
     title: "Appointment Booking Platform",
     slug: "appointment-booking",
+    category: "web",
     description: "A two-sided appointment platform where sellers define availability and buyers search, book, and manage appointments. Seller confirmation creates a Google Meet link and syncs the event to both calendars, with PostgreSQL transactions preventing double-booking.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Google Calendar API", "OAuth"],
     imageUrl: appointmentBooking,
@@ -158,6 +169,7 @@ export const projectsData = [
   {
     title: "AI Form Builder",
     slug: "ai-form-generator",
+    category: "ai",
     description: "An LLM-powered form builder that turns natural-language prompts into dynamic forms — generating the schema, validation logic, and UI. Includes a drag-and-drop editor with live preview, a submission analytics dashboard, and Cloudinary file uploads.",
     tags: ["Next.js", "TypeScript", "Qwen3.8-27B", "Groq", "LangChain", "Cloudinary", "Recharts"],
     imageUrl: formGenerator,
@@ -167,6 +179,7 @@ export const projectsData = [
   {
     title: "PDF Q&A Chat Application",
     slug: "pdf-qa-chat",
+    category: "ai",
     description: "A modern, real-time PDF question-answering application featuring AI-powered document analysis with streaming responses. Upload PDFs and ask questions to get intelligent answers using advanced semantic search and vector embeddings.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind", "OpenAI", "LangChain", "Pinecone", "Vercel AI SDK"],
     imageUrl: pdfQaRag,
@@ -176,6 +189,7 @@ export const projectsData = [
   {
     title: "Invoice Management System",
     slug: "invoice-management",
+    category: "web",
     description: "A full-stack invoice management system for small businesses — real-time inventory updates, product search and categorization, invoice generation, and automated tax calculations. Built with React, Express, and MongoDB, deployed on GCP with Docker.",
     tags: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'GCP'],
     imageUrl: invoice,
@@ -185,6 +199,7 @@ export const projectsData = [
   {
     title: "ECESA",
     slug: "ecesa",
+    category: "web",
     description: "Full-stack registration and payments platform for college workshops and events, built as ECESA Vice President — powering registrations for 200+ students per event.",
     tags: ['React', 'Tailwind CSS', 'Next.js', 'PostgreSQL', 'Razorpay'],
     imageUrl: ecesa,
@@ -194,6 +209,7 @@ export const projectsData = [
   {
     title: "CertifyPro",
     slug: "certify-pro",
+    category: "web",
     description: "Built a platform to generate bulk certificates using CSV uploads and a drag-and-drop editor. Features include font customization, live preview, ZIP download.",
     tags: ['Vercel', 'Next.js', 'Tailwind CSS', 'MongoDB', 'Node.js'],
     imageUrl: certifyPro,
@@ -203,6 +219,7 @@ export const projectsData = [
   {
     title: "ProjectHub",
     slug: "project-hub",
+    category: "web",
     description: "It's a platform where students can share their projects with the world. Whether you're into coding, design, engineering, or any other field, you can upload your projects.",
     tags: ['ReactJS', 'Tailwind CSS', 'Appwrite', 'DigitalOcean'],
     imageUrl: projecthub,

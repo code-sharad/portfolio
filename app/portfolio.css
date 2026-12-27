@@ -261,15 +261,23 @@ body:has(.portfolio-hero) .portfolio-header {
 
 .section-heading p { max-width: 32ch; color: var(--muted); }
 .project-section, .writing-section { background: var(--surface); }
+.project-group + .project-group { margin-top: clamp(2.25rem, 5vw, 4rem); }
+.project-group-title {
+  margin-bottom: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+  font: var(--display-weight) clamp(1.65rem, 3vw, 2.35rem)/1.05 var(--font-display);
+  letter-spacing: -.035em;
+}
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1rem; }
 .portfolio-card { display: block; padding: .625rem .625rem .9rem; background: var(--bg); border-radius: var(--radius-portfolio); }
 .project-image { aspect-ratio: 16 / 10; overflow: clip; background: var(--surface); border-radius: calc(var(--radius-portfolio) / 2); border: 1px solid var(--line); }
 .project-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .project-title { display: flex; align-items: start; justify-content: space-between; gap: .5rem; margin: .75rem .25rem .3rem; }
 .project-title svg, .writing-row svg { color: var(--accent); flex-shrink: 0; }
-.project-title h3 { font-size: 1.1rem; font-weight: 500; line-height: 1.25; }
+.project-title h4 { font-size: 1.1rem; font-weight: 500; line-height: 1.25; }
 .portfolio-card p { margin-inline: .25rem; font-size: .86rem; color: var(--muted); }
-.portfolio-card:hover h3, .writing-row:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-card:hover h4, .writing-row:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 
 .about-section .eyebrow { margin-bottom: 1.4rem; }
 .about-section .mo-wh__text { font: var(--display-weight) var(--t-h2)/1.02 var(--font-display); letter-spacing: var(--display-tracking); max-width: 20ch; }
