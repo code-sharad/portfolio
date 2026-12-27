@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import AnalyticsClickTracker from "./components/analytics";
 
 
 export const viewport: Viewport = {
@@ -13,7 +12,6 @@ import "./portfolio.css";
 import "../public/assets/motion/motion.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
-import { Analytics } from "@vercel/analytics/react";
 import ThemeContextProvider from "@/context/theme-context";
 
 const outfit = localFont({
@@ -89,14 +87,18 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{
           __html: `try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark")}catch{}`,
         }} />
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="c0f398b0-54e4-4b95-a241-09c940113f3f"
+          data-domains="iamsharad.in,www.iamsharad.in"
+        />
       </head>
       <body className={`${outfit.className} ${outfit.variable} ${garamond.variable}`}>
         <ThemeContextProvider>
-          <AnalyticsClickTracker />
           <Header />
           {children}
           <Footer />
-          {process.env.VERCEL && <Analytics />}
         </ThemeContextProvider>
       </body>
     </html>
