@@ -9,7 +9,11 @@ import agent from "@/public/agent.png";
 import pdfQaRag from "@/public/pdf_qa.png";
 import appointmentBooking from "@/public/appointment.png";
 import formGenerator from "@/public/ai_form.png";
+import phoneCamImage from "@/public/phonecam.webp";
+import liveSubsImage from "@/public/livesubs.webp";
 import stowLibrary from "@/public/stow-library.webp";
+import phoneCamPreview from "@/public/project-previews/phonecam.webp";
+import liveSubsPreview from "@/public/project-previews/livesubs.webp";
 import stowLibraryPreview from "@/public/project-previews/stow-extension.webp";
 import agentPreview from "@/public/project-previews/coding-agent.webp";
 import appointmentBookingPreview from "@/public/project-previews/appointment-booking.webp";
@@ -99,16 +103,28 @@ export const experiencesData = [
   },
 ] as const;
 
+export const featuredProject = {
+  title: "PhoneCam",
+  slug: "phonecam",
+  description: "Turn your Android phone into a Linux webcam and recorder over Wi-Fi or USB.",
+  tags: ["Android", "Linux", "Camera2", "Python", "v4l2loopback"],
+  imageUrl: phoneCamImage,
+  imageAlt: "Illustration of an Android phone mounted above a laptop during a video call",
+  preview: phoneCamPreview,
+  url: "https://phonecam.codesharad.workers.dev/",
+} as const;
+
 export const projectsData = [
+  featuredProject,
   {
-    title: "Stow Browser Extension",
-    slug: "stow-extension",
-    description:
-      "A local-first tab manager for Chrome and Firefox that saves open tabs to a searchable library before closing them. Restore a single tab or a whole list whenever you need it.",
-    tags: ["WXT", "React", "TypeScript", "IndexedDB"],
-    imageUrl: stowLibrary,
-    preview: stowLibraryPreview,
-    url: "https://stow-tabs.vercel.app/"
+    title: "LiveSubs",
+    slug: "livesubs",
+    description: "A Linux desktop app that captions the audio playing on your computer, with a click-through overlay, offline transcription, and optional translation.",
+    tags: ["Rust", "Wayland", "Whisper", "Rune", "PipeWire", "Fish Audio"],
+    imageUrl: liveSubsImage,
+    imageAlt: "Caption overlay on a moonlit mountain scene reading ‘The whole valley goes quiet under the moon.’",
+    preview: liveSubsPreview,
+    url: "https://code-sharad.github.io/livesubs/",
   },
   {
     title: "AI Coding Agent",
@@ -119,6 +135,16 @@ export const projectsData = [
     imageUrl: agent,
     preview: agentPreview,
     url: "https://agent31.vercel.app"
+  },
+  {
+    title: "Stow Browser Extension",
+    slug: "stow-extension",
+    description:
+      "A local-first tab manager for Chrome and Firefox that saves open tabs to a searchable library before closing them. Restore a single tab or a whole list whenever you need it.",
+    tags: ["WXT", "React", "TypeScript", "IndexedDB"],
+    imageUrl: stowLibrary,
+    preview: stowLibraryPreview,
+    url: "https://stow-tabs.vercel.app/"
   },
   {
     title: "Appointment Booking Platform",

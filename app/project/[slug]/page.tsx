@@ -85,7 +85,7 @@ export default async function ProjectPage({
                 <div className="project-image">
                     <Image
                         src={project.imageUrl}
-                        alt={`Screenshot of ${project.title}`}
+                        alt={"imageAlt" in project ? project.imageAlt : `Screenshot of ${project.title}`}
                         sizes="(max-width: 900px) 90vw, 830px"
                         loading="eager"
                     />
