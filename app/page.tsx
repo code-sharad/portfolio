@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { experiencesData, projectsData, skillsData } from "@/lib/data";
+import { experiencesData, featuredProject, projectsData, skillsData } from "@/lib/data";
 import { getAllPosts } from "@/lib/posts";
 import Intro from "./components/intro";
 import Statement from "./components/statement";
+
+const selectedProjects = projectsData.filter((project) => project.slug !== featuredProject.slug);
 
 export default function Home() {
   const posts = getAllPosts();
@@ -16,13 +18,13 @@ export default function Home() {
         <div className="wrap">
           <div className="section-heading">
             <h2>Selected work</h2>
-            <p>Tools for writing code, booking appointments, and collecting information.</p>
+            <p>Desktop and web tools for live captions, coding, scheduling, and more.</p>
           </div>
           <div className="project-grid grid">
-            {projectsData.map((project) => (
+            {selectedProjects.map((project) => (
               <Link className="card portfolio-card" key={project.slug} href={`/project/${project.slug}`}>
                 <div className="project-image" data-visual>
-                  <Image src={project.preview} alt={`${project.title} interface`} unoptimized />
+                  <Image src={project.preview} alt={"imageAlt" in project ? project.imageAlt : `${project.title} interface`} unoptimized />
                 </div>
                 <div className="project-title">
                   <h3>{project.title}</h3>

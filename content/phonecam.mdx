@@ -1,0 +1,15 @@
+PhoneCam lets you use the camera you already carry as a webcam for Google Meet or Zoom. It can also record video and audio locally on your Linux desktop.
+
+## From phone to desktop
+
+The Android companion app captures video with Camera2 and encodes it with MediaCodec. You can apply color presets on the phone before encoding, so the same look carries through to the live preview and the recording.
+
+Pair the companion app with a QR code to stream over your local network using an encrypted connection. The desktop can also connect over USB. The normal Wi-Fi workflow runs locally without a cloud account.
+
+## Preview, record, or join a call
+
+The desktop app shows a live preview and an audio level meter. It can save an MP4 locally or expose the video as a virtual webcam through Linux’s `v4l2loopback`, so apps such as Google Meet and Zoom can select PhoneCam as a camera input.
+
+The current release targets Android 12 or newer and x86-64 Linux.
+
+[View the source code](https://github.com/code-sharad/phonecam) or [download the release](https://github.com/code-sharad/phonecam/releases/latest).

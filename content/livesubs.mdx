@@ -1,0 +1,13 @@
+LiveSubs adds subtitles to audio already playing on a Linux desktop. It captures system output through PipeWire or PulseAudio, so the same tool can caption a video, a livestream, or an audio player.
+
+## From system audio to captions
+
+The Rust application captures audio, detects speech, and routes text to the desktop overlay or terminal. Fish Audio provides streaming transcription with an API key. An on-device Whisper worker can transcribe offline, delivering captions after each phrase. Translation is optional.
+
+## An overlay that stays out of the way
+
+The Rune interface pairs desktop controls with a single caption line that lets clicks pass through to the underlying window. It works on Wayland compositors with layer-shell support, such as Hyprland. Terminal output is available for other Linux setups.
+
+The built-in test overlay plays sample captions without capturing audio or loading a model.
+
+[View the source code and setup instructions](https://github.com/code-sharad/livesubs).

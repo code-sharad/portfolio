@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
-import { projectsData } from "@/lib/data";
+import { featuredProject } from "@/lib/data";
 import portrait from "@/public/sharad-unbac.png";
 import SocialLinks from "./social-links";
-
-const featuredProject = projectsData.find(({ slug }) => slug === "stow-extension");
 
 export default function Intro() {
   return (
@@ -27,19 +25,17 @@ export default function Intro() {
             <SocialLinks label="Social profiles" />
           </div>
         </div>
-        {featuredProject && (
-          <Link href={`/project/${featuredProject.slug}`} className="card hero-feature" data-enter-media>
-            <div className="hero-feature-copy">
-              <p className="eyebrow">Featured project</p>
-              <h2>{featuredProject.title}</h2>
-              <p>Save open tabs to a searchable library and restore them whenever you need them.</p>
-            </div>
-            <div className="hero-feature-image" data-visual>
-              <Image src={featuredProject.preview} alt="Stow’s searchable library of saved tabs" preload unoptimized />
-            </div>
-            <span className="hero-feature-link">Read the case study <ArrowUpRight size={16} aria-hidden /></span>
-          </Link>
-        )}
+        <Link href={`/project/${featuredProject.slug}`} className="card hero-feature" data-enter-media>
+          <div className="hero-feature-copy">
+            <p className="eyebrow">Featured project</p>
+            <h2>{featuredProject.title}</h2>
+            <p>{featuredProject.description}</p>
+          </div>
+          <div className="hero-feature-image" data-visual>
+            <Image src={featuredProject.preview} alt={featuredProject.imageAlt} preload unoptimized />
+          </div>
+          <span className="hero-feature-link">Read the case study <ArrowUpRight size={16} aria-hidden /></span>
+        </Link>
         <div className="hero-meta">
           <span>Based in Maharashtra, India</span>
           <span>Electronics &amp; Computer Engineering · 2026</span>
